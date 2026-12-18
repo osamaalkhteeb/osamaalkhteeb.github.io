@@ -34,6 +34,7 @@
   }
   ::selection { background: rgba(167, 139, 250, 0.3); color: var(--heading); }
   a { color: var(--heading); text-decoration: none; transition: color .15s var(--ease); }
+  .project p a, .row p a { text-decoration: underline; text-underline-offset: 3px; }
   a:hover { color: var(--accent); }
   a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   p { margin: 0 0 16px; }
@@ -203,7 +204,7 @@
           <div class="when">From $60</div>
           <div>
             <h3>Audit an AI-built app</h3>
-            <p>Login, permissions, data access, secrets and input handling checked against the OWASP list. You get a ranked report; the top fixes are optional.</p>
+            <p>Login, permissions, data access, secrets and input handling checked against the OWASP list. You get a ranked report; the top fixes are optional. <a href="https://github.com/osamaalkhteeb/spring-security-audit-demo/blob/main/AUDIT-REPORT.md">See a sample report.</a></p>
           </div>
         </li>
       </ul>
@@ -240,6 +241,19 @@ POST /api/tasks
   <span class="key">"detail"</span>: "Validation failed",
   <span class="key">"errors"</span>: { <span class="key">"title"</span>: "must not be blank" } }</pre>
         <p class="codecap">Trimmed from the running project's responses.</p>
+      </div>
+      <div class="project">
+        <h3><a href="https://github.com/osamaalkhteeb/spring-security-audit-demo">Security Audit Demo</a></h3>
+        <p>What an audit looks like when it is finished. A small Spring Boot API with five common flaws: each one attacked with a real request, fixed in its own commit, and locked in with a test. The <a href="https://github.com/osamaalkhteeb/spring-security-audit-demo/blob/main/AUDIT-REPORT.md">audit report</a> is in the repository.</p>
+        <ul class="chips" aria-label="Technology">
+          <li>Java 21</li><li>Spring Boot 4</li><li>Spring Security</li><li>JWT</li><li>JUnit 5</li><li>GitHub Actions</li>
+        </ul>
+        <ul class="facts">
+          <li><strong>Access control:</strong> any user could read any order by id, and anyone could register themselves as admin.</li>
+          <li><strong>Injection:</strong> one search request could dump every account and password hash.</li>
+          <li><strong>Secrets and passwords:</strong> a signing key hard-coded in the source let anyone forge an admin token; passwords were unsalted MD5.</li>
+          <li><strong>Each fix is one commit</strong> you can read, with a test that fails if the flaw comes back.</li>
+        </ul>
       </div>
     </section>
 
