@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Osama Alkhatib | Spring Boot Backend Developer</title>
+<meta name="description" content="Spring Boot backend developer building secure, tested REST APIs with PostgreSQL and Docker. Also reviews and hardens apps built with AI coding tools.">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --ink: #1c1d1f;
+    --muted: #5b6068;
+    --line: #e4e1d8;
+    --card: #ffffff;
+    --accent: #0f6b5c;
+    --accent-ink: #ffffff;
+    --code-bg: #14181c;
+    --code-ink: #d7e0e8;
+    --code-dim: #7d8a96;
+    --code-key: #7fd1b9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101214;
+      --ink: #ecebe7;
+      --muted: #a0a5ad;
+      --line: #262a2e;
+      --card: #171a1d;
+      --accent: #4fc3a8;
+      --accent-ink: #08201a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+  nav a { margin-left: 22px; color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+
+  .hero { padding: 88px 0 64px; }
+  .eyebrow { color: var(--accent); font-weight: 500; font-size: 16px; }
+  h1 { font-size: clamp(34px, 5.6vw, 58px); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; margin: 16px 0 20px; max-width: 18ch; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 56ch; margin: 0 0 32px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 16px; }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 32px; max-width: 60ch; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  .card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .card .price { margin-top: 16px; font-size: 14px; color: var(--ink); font-weight: 600; }
+
+  .project { display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: start; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 20px; padding: 0; list-style: none; }
+  .chips li { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 14px; color: var(--muted); background: var(--card); }
+  ul.facts { margin: 0 0 24px; padding-left: 20px; color: var(--muted); }
+  ul.facts li { margin-bottom: 8px; }
+  ul.facts strong { color: var(--ink); }
+
+  pre {
+    margin: 0; background: var(--code-bg); color: var(--code-ink); border-radius: 12px;
+    padding: 20px; overflow-x: auto; font: 14px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .dim { color: var(--code-dim); }
+  .key { color: var(--code-key); }
+  .codecap { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  ol.steps li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  ol.steps li::before { content: counter(s); display: block; font-weight: 600; color: var(--accent); font-size: 24px; margin-bottom: 8px; }
+  ol.steps strong { display: block; margin-bottom: 4px; }
+  ol.steps span { color: var(--muted); font-size: 15px; }
+
+  .note { margin-top: 28px; padding: 16px 20px; border-left: 4px solid var(--accent); background: var(--card); border-radius: 0 8px 8px 0; color: var(--muted); font-size: 16px; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 15px; }
+
+  .diagram { margin: 0 auto; max-width: 960px; }
+  .diagram img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; }
+  .diagram picture { display: block; overflow-x: auto; border-radius: 12px; }
+  @media (max-width: 700px) { .diagram img { width: 720px; max-width: none; } }
+  .diagram figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); text-align: center; }
+  .credit { margin-top: 8px; font-size: 14px; }
+  .hero { position: relative; }
+  .px-tile { position: absolute; right: 24px; top: 96px; width: 184px; height: 160px; border-radius: 16px; background: #14131a; border: 1px solid var(--line); display: grid; place-items: center; }
+  .px-key { width: 144px; height: 120px; background: url("assets/key-glint.png") 0 0 / 1152px 960px no-repeat; image-rendering: pixelated; }
+  @media (max-width: 1000px) { .px-tile { display: none; } }
+  .project > div { min-width: 0; }
+  .brand { white-space: nowrap; }
+
+  @media (max-width: 820px) {
+    .grid3, .project, ol.steps { grid-template-columns: minmax(0, 1fr); }
+    .hero { padding: 56px 0 40px; }
+    nav a { margin-left: 14px; }
+    nav a:first-child { display: none; }
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 0 18px; }
+    nav a:nth-child(3) { display: none; }
+    pre { font-size: 12.5px; padding: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Osama Alkhatib</a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div class="px-tile" aria-hidden="true"><div class="px-key" id="px-key"></div></div>
+      <div class="eyebrow">Backend developer in Amman</div>
+      <h1>APIs that are tested, secured and ready to run</h1>
+      <p class="lead">I build and fix Spring Boot backends with PostgreSQL and Docker, and I review apps built with AI coding tools before real users arrive.</p>
+      <div class="btns">
+        <a class="btn primary" href="#work">See a full project</a>
+        <a class="btn ghost" href="https://github.com/osamaalkhteeb/task-api">View the code on GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>What I do</h2>
+      <p class="sub">Three focused services, each with a fixed scope so you know what you get before we start.</p>
+      <div class="grid3">
+        <div class="card">
+          <h3>Build a REST API</h3>
+          <p>Spring Boot and PostgreSQL. Login, validation, migrations, tests, API docs and a Docker setup your team can run on day one.</p>
+          <div class="price">From $40</div>
+        </div>
+        <div class="card">
+          <h3>Fix or extend a Java backend</h3>
+          <p>Send the repo and the problem. I reproduce it, fix it, add a test so it stays fixed, and explain the cause in plain words.</p>
+          <div class="price">From $35</div>
+        </div>
+        <div class="card">
+          <h3>Audit an AI-built app</h3>
+          <p>Login, permissions, data access, secrets and input handling checked against the OWASP list. You get a ranked report; the top fixes are optional.</p>
+          <div class="price">From $60</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Featured project: Task API</h2>
+      <p class="sub">A complete backend built the way a client project should be. Everything below is in the repository and checked by automated tests on every push.</p>
+      <div class="project">
+        <div>
+          <ul class="chips" aria-label="Technology">
+            <li>Java 21</li><li>Spring Boot 4</li><li>PostgreSQL 17</li><li>Flyway</li><li>JWT</li><li>Docker</li><li>GitHub Actions</li>
+          </ul>
+          <ul class="facts">
+            <li><strong>Each user sees only their own data.</strong> Asking for someone else's task returns "not found", so the API never confirms it exists.</li>
+            <li><strong>Login does not leak accounts.</strong> A wrong password and an unknown email give the same answer.</li>
+            <li><strong>16 integration tests</strong> run against a real PostgreSQL container, not a fake database.</li>
+            <li><strong>One command to run:</strong> <code>docker compose up</code>. No secrets in the code or the image.</li>
+            <li><strong>Clear errors.</strong> Every failure is a standard problem document with field-level messages.</li>
+          </ul>
+          <div class="btns">
+            <a class="btn primary" href="https://github.com/osamaalkhteeb/task-api">Open the repository</a>
+          </div>
+        </div>
+        <div>
+<pre><span class="dim"># create a task (with a login token)</span>
+POST /api/tasks
+{ <span class="key">"title"</span>: "Ship the sample project",
+  <span class="key">"dueDate"</span>: "2027-01-31" }
+
+<span class="dim"># 201 Created</span>
+{ <span class="key">"id"</span>: "f573feaa-8af6-4242-8afe-7b56525abb9d",
+  <span class="key">"title"</span>: "Ship the sample project",
+  <span class="key">"status"</span>: "TODO",
+  <span class="key">"dueDate"</span>: "2027-01-31" }
+
+<span class="dim"># same call with a bad body: 400</span>
+{ <span class="key">"status"</span>: 400,
+  <span class="key">"detail"</span>: "Validation failed",
+  <span class="key">"errors"</span>: { <span class="key">"title"</span>: "must not be blank" } }</pre>
+          <p class="codecap">Trimmed from the running project's responses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="wrap">
+      <h2>How it fits together</h2>
+      <p class="sub">How a request moves through the project. One command starts the API and its database.</p>
+      <figure class="diagram">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.png">
+          <img src="assets/stack-light.png" width="960" height="480" loading="lazy"
+               alt="Architecture of the Task API. A client sends a request with a JWT to a Spring Boot API. Spring Boot reads and writes PostgreSQL 17 through JPA and runs Flyway migrations on start. Spring Boot, Flyway and PostgreSQL run together in Docker Compose. GitHub Actions runs 16 tests against a real PostgreSQL on every push.">
+        </picture>
+        <figcaption>Request path inside the project. The dashed arrow is automated testing, not part of a live request.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <h2>How we work</h2>
+      <p class="sub">Short, predictable and in writing.</p>
+      <ol class="steps">
+        <li><strong>Scope</strong><span>You describe the goal. I ask the questions that change the price, then send a fixed quote.</span></li>
+        <li><strong>Build</strong><span>Small, tested steps. You can run the work at any point.</span></li>
+        <li><strong>Hand over</strong><span>All source code, setup notes and a short walkthrough call.</span></li>
+        <li><strong>Support</strong><span>Questions about the delivered work are answered after delivery.</span></li>
+      </ol>
+      <p class="note">I use AI tools to work faster. I review and test everything I deliver, and I explain every part of it.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Work with me</h2>
+      <p class="sub">Tell me what you need built or fixed. Orders and payments go through the platform, so you are protected.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://www.fiverr.com/osama_alkhteeb">Hire me on Fiverr</a>
+        <a class="btn ghost" href="https://github.com/osamaalkhteeb">GitHub profile</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Osama Alkhatib. BSc Software Engineering. Based in Amman, Jordan.
+    <div class="credit">Architecture diagram made with <a href="https://github.com/caru-ini/stack-diagram">stack-diagram</a>; logos belong to their owners. Pixel key animation from <a href="https://github.com/patch-gg/pixelfx">pixelfx</a> (MIT), after Hugo Duprez's <a href="https://www.spritefusion.com/pixel-art-vfx">Sprite Fusion effects</a>.</div>
+  </div>
+</footer>
+
+<script>
+  // Plays the pixelfx "key glint" sprite sheet (60 frames, 8 columns, 30 fps).
+  // The element is one frame at display scale, so its size is the frame size.
+  // Reduced-motion visitors keep the first frame.
+  (function () {
+    var el = document.getElementById('px-key');
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var FRAMES = 60, COLS = 8, FPS = 30, i = 0;
+    setInterval(function () {
+      var W = el.offsetWidth, H = el.offsetHeight;
+      i = (i + 1) % FRAMES;
+      el.style.backgroundPosition = (-(i % COLS) * W) + 'px ' + (-Math.floor(i / COLS) * H) + 'px';
+    }, 1000 / FPS);
+  })();
+</script>
+</body>
+</html>
