@@ -91,6 +91,13 @@
   .chips li { background: var(--accent-tint); color: var(--accent-soft); font-size: 12px; font-weight: 500; line-height: 1.25; padding: 5px 12px; border-radius: 9999px; }
   .project h3 { margin: 0 0 8px; font-size: 20px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.4; }
   .project h3 a::after { content: " \2197"; font-size: 0.7em; }
+  .demos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 16px; }
+  .demos a { display: block; color: var(--text); text-decoration: none; }
+  .demos img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); transition: border-color .15s var(--ease); }
+  .demos h4 { margin: 12px 0 4px; font-size: 16px; font-weight: 500; color: var(--heading); transition: color .15s var(--ease); }
+  .demos h4::after { content: " \2197"; font-size: 0.7em; }
+  .demos p { margin: 0; font-size: 14px; line-height: 1.6; }
+  @media (hover: hover) { .demos a:hover img { border-color: var(--accent); } .demos a:hover h4 { color: var(--accent); } }
   ul.facts { margin: 0 0 8px; padding-left: 20px; }
   ul.facts li { margin-bottom: 8px; }
   pre { margin: 24px 0 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 20px; overflow-x: auto; font: 13.5px/1.65 var(--mono); color: var(--heading); }
@@ -256,16 +263,40 @@ POST /api/tasks
         </ul>
       </div>
       <div class="project">
-        <h3><a href="https://osamaalkhteeb.github.io/cafe-demo/">Cafe Website Demo</a></h3>
-        <p>A one-page Arabic website for a small shop, built as a sample. Open the <a href="https://osamaalkhteeb.github.io/cafe-demo/">live demo</a> on your phone: that is how most customers will see it. The name, prices and phone number are placeholders; the code is on <a href="https://github.com/osamaalkhteeb/cafe-demo">GitHub</a>.</p>
+        <h3>Shop Website Demos</h3>
+        <p>Four one-page Arabic websites for small shops, each with one job done properly. Open them on your phone: that is how most customers will. The businesses, prices and phone numbers are made up, and the code is on <a href="https://github.com/osamaalkhteeb/osamaalkhteeb.github.io/tree/main/demos">GitHub</a> (<a href="https://github.com/osamaalkhteeb/cafe-demo">cafe here</a>).</p>
         <ul class="chips" aria-label="Technology">
-          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Arabic RTL</li><li>WhatsApp</li>
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>GSAP</li><li>Arabic RTL</li><li>WhatsApp</li>
         </ul>
-        <ul class="facts">
-          <li><strong>Built for Arabic.</strong> Right-to-left layout, a proper Arabic font, and phone numbers that keep their digit order.</li>
-          <li><strong>Orders by WhatsApp.</strong> One tap opens a chat with the message already typed.</li>
-          <li><strong>Shows "open now" by itself</strong>, worked out from the shop's hours in Jordan time, and groups days that share the same hours.</li>
-          <li><strong>Fast and private.</strong> No framework, no tracking, no requests to other sites. Light and dark mode follow the phone's setting.</li>
+        <ul class="demos">
+          <li>
+            <a href="https://osamaalkhteeb.github.io/cafe-demo/">
+              <img src="assets/demo-cafe.jpg" width="800" height="500" loading="lazy" alt="Cafe demo home screen in Arabic">
+              <h4>Cafe</h4>
+              <p>Menu with filters, an open-now badge from the shop's hours, orders by WhatsApp.</p>
+            </a>
+          </li>
+          <li>
+            <a href="demos/barber/">
+              <img src="assets/demo-barber.jpg" width="800" height="500" loading="lazy" alt="Barbershop demo home screen in Arabic">
+              <h4>Barbershop</h4>
+              <p>Pick services, day and time. Only slots that finish before closing are offered.</p>
+            </a>
+          </li>
+          <li>
+            <a href="demos/clinic/">
+              <img src="assets/demo-clinic.jpg" width="800" height="500" loading="lazy" alt="Dental clinic demo home screen in Arabic">
+              <h4>Dental clinic</h4>
+              <p>Doctor schedules by service, and a request form that checks what you type.</p>
+            </a>
+          </li>
+          <li>
+            <a href="demos/flowers/">
+              <img src="assets/demo-flowers.jpg" width="800" height="500" loading="lazy" alt="Flower shop demo home screen in Arabic">
+              <h4>Flower shop</h4>
+              <p>A basket that stays after reload, a gift card preview, delivery fees by area.</p>
+            </a>
+          </li>
         </ul>
       </div>
     </section>

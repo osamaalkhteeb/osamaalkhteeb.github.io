@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>صالون المقص | احجز موعد حلاقة في عمّان</title>
+<meta name="description" content="نموذج تجريبي لموقع صالون حلاقة: اختر الخدمة واليوم والساعة وأرسل الحجز عبر واتساب.">
+<style>
+  @font-face { font-family: "Reem Kufi"; src: url("assets/fonts/reemkufi-700.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Tajawal"; src: url("assets/fonts/tajawal-400.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Tajawal"; src: url("assets/fonts/tajawal-500.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Tajawal"; src: url("assets/fonts/tajawal-700.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+  :root {
+    --curtain-font: "Reem Kufi", sans-serif;
+    --bg: #f3f3f1; --panel: #e8e7e3; --ink: #121110; --muted: #4f4b45; --line: #c9c5bc;
+    --accent: #84501c; --fill: #d79d5c; --on-fill: #121110;
+    --ease: cubic-bezier(.23, 1, .32, 1);
+    --gap: clamp(20px, 4vw, 48px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111010; --panel: #1b1a18; --ink: #f0eee9; --muted: #ada79d; --line: #38342e; --accent: #e0a96d; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.7 "Tajawal", system-ui, sans-serif; }
+  [hidden] { display: none !important; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  h1, h2, h3 { font-weight: 700; line-height: 1.25; margin: 0; text-wrap: balance; }
+  h1 { font-family: "Reem Kufi", "Tajawal", sans-serif; }
+  h2 { font-size: clamp(28px, 4vw, 40px); margin-block-end: 24px; }
+  h3 { font-size: 20px; margin-block-end: 12px; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
+
+  .notice { background: var(--fill); color: var(--on-fill); text-align: center; font-size: 14px; font-weight: 700; padding: 6px 16px; }
+  header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-block-end: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 16px; }
+  .brand { font: 700 24px "Reem Kufi", sans-serif; text-decoration: none; }
+
+  .btn { display: inline-block; font: 700 16px "Tajawal", sans-serif; text-decoration: none; text-align: center; border: 2px solid var(--fill); background: var(--fill); color: var(--on-fill); padding: 11px 24px; cursor: pointer; white-space: nowrap; transition: transform 160ms var(--ease), background-color 160ms ease; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn:active { transform: scale(.97); }
+  .btn[aria-disabled="true"] { background: transparent; color: var(--muted); border-color: var(--line); cursor: not-allowed; }
+
+  .hero { display: grid; grid-template-columns: 5fr 7fr; gap: var(--gap); align-items: center; padding-block: clamp(24px, 4vw, 48px); }
+  .hero h1 { font-size: clamp(38px, 5.4vw, 68px); }
+  .hero h1 > .hl { color: var(--accent); display: block; }
+  .hero p { color: var(--muted); font-size: 19px; max-width: 34ch; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 24px; }
+  .hero figure { margin: 0; aspect-ratio: 4 / 3; }
+
+  .booking { padding-block: clamp(48px, 7vw, 96px); }
+  .builder { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--gap); align-items: start; }
+  .group + .group { margin-block-start: 36px; }
+  .services { display: grid; gap: 8px; }
+  .choice { font: inherit; color: var(--ink); background: var(--panel); border: 2px solid transparent; cursor: pointer; transition: transform 160ms var(--ease), border-color 160ms ease, background-color 160ms ease; }
+  .choice:active { transform: scale(.98); }
+  .choice[aria-pressed="true"] { border-color: var(--fill); background: color-mix(in srgb, var(--fill) 22%, var(--panel)); }
+  .service { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; text-align: start; padding: 14px 18px; }
+  .service b { font-size: 18px; }
+  .service small { color: var(--muted); grid-column: 1; }
+  .service strong { grid-column: 2; grid-row: 1 / span 2; align-self: center; white-space: nowrap; }
+  .days { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .day { padding: 10px 6px; line-height: 1.4; }
+  .day small { display: block; color: var(--muted); }
+  .choice:disabled { opacity: .45; cursor: not-allowed; }
+  .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .slot { padding: 8px 4px; }
+  .empty { border: 1px dashed var(--line); padding: 16px; color: var(--muted); margin: 0; }
+
+  .ticket { position: sticky; top: 92px; background: var(--panel); padding: 24px; border-block-start: 6px solid var(--fill); }
+  .ticket dl { margin: 0 0 16px; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
+  .ticket dt { color: var(--muted); }
+  .ticket dd { margin: 0; font-weight: 700; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; border-block-start: 1px solid var(--line); padding-block: 12px; font-size: 22px; font-weight: 700; }
+  label { display: block; font-weight: 700; margin-block-end: 6px; }
+  input { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--muted); padding: 10px 12px; margin-block-end: 14px; }
+  .ticket .btn { width: 100%; }
+  .hint { color: var(--muted); font-size: 15px; margin: 10px 0 0; }
+
+  .gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; height: clamp(260px, 36vw, 440px); }
+  .gallery figure { margin: 0; min-height: 0; }
+
+  .marquee { overflow: hidden; border-block: 1px solid var(--line); padding-block: 8px; margin-block-start: 24px; }
+  .track { display: flex; width: max-content; direction: ltr; }
+  .track span { font: 700 clamp(40px, 8vw, 104px)/1.5 "Reem Kufi", sans-serif; white-space: nowrap; direction: rtl; padding-inline: 28px; display: flex; align-items: center; gap: 56px; }
+  .track span::after { content: ""; width: .18em; height: .18em; background: var(--fill); rotate: 45deg; }
+  .story { padding-block: clamp(24px, 5vw, 56px); }
+  .story-track { display: grid; gap: 16px; width: min(1160px, 100% - 32px); margin-inline: auto; }
+  .panel { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--gap); }
+  .panel figure { margin: 0; height: 360px; overflow: hidden; }
+  .panel h3 { font: 700 clamp(44px, 9vw, 128px)/1.35 "Reem Kufi", sans-serif; margin: 0; }
+  .fx .story { padding: 0; height: calc(100svh - 68px); overflow: hidden; background: #111010; color: #f0eee9; }
+  .fx .story-track { display: flex; width: 100%; height: 100%; gap: 0; margin: 0; }
+  .fx .panel { flex: 0 0 100%; height: 100%; gap: 0; }
+  .fx .panel figure { height: 100%; min-height: 0; }
+  .fx .panel img { scale: 1.2; }
+  .fx .panel h3 { padding-inline: clamp(20px, 5vw, 80px); color: #f0eee9; }
+  .fx .panel h3 .fx-mask:last-child .fx-word { color: #e0a96d; }
+  .fx-progress { height: 8px; background: repeating-linear-gradient(115deg, #b7342c 0 12px, #f0eee9 12px 24px, #26548f 24px 36px, #f0eee9 36px 48px); }
+  .info { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); padding-block: clamp(48px, 7vw, 96px); }
+  .hours { list-style: none; margin: 0; padding: 0; }
+  .hours li { display: flex; justify-content: space-between; gap: 16px; padding-block: 8px; border-block-end: 1px solid var(--line); }
+  footer { border-block-start: 1px solid var(--line); padding-block: 24px; color: var(--muted); font-size: 15px; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .choice:not(:disabled):hover { border-color: var(--line); }
+    .choice[aria-pressed="true"]:hover { border-color: var(--fill); }
+    .btn:not([aria-disabled="true"]):not(.ghost):hover { background: color-mix(in srgb, var(--fill) 85%, #fff); }
+  }
+  @media (max-width: 860px) {
+    .hero, .builder, .info { grid-template-columns: 1fr; }
+    .hero figure { order: -1; aspect-ratio: 16 / 10; }
+    .ticket { position: static; }
+    .panel { grid-template-columns: 1fr; }
+    .fx .panel { grid-template-rows: 1fr; }
+    .fx .panel figure, .fx .panel h3 { grid-area: 1 / 1; }
+    .fx .panel figure { filter: brightness(.68); }
+    .fx .panel h3 { z-index: 1; align-self: end; padding-block-end: 48px; font-size: 68px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+<link rel="stylesheet" href="../shared/fx.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("fx-boot"); setTimeout(() => document.documentElement.classList.remove("fx-boot"), 3000); }</script>
+</head>
+<body>
+<div class="notice">نموذج تجريبي للعرض فقط: الاسم والأسعار والأرقام ليست حقيقية</div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">صالون المقص</a>
+    <a class="btn" href="#booking">احجز موعدك</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <h1 data-hero-title>قصّة مرتبة <span class="hl">بدون انتظار</span></h1>
+      <p data-hero-item>اختر الخدمة والساعة التي تناسبك، ونحن نؤكد موعدك على واتساب.</p>
+      <div class="actions" data-hero-item>
+        <a class="btn" href="#booking">احجز موعدك</a>
+        <a class="btn ghost" href="#visit">الدوام والموقع</a>
+      </div>
+    </div>
+    <figure data-hero-media><img src="assets/shop.jpg" alt="كراسي الحلاقة أمام مرايا على جدار من الطوب" fetchpriority="high"></figure>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+  <section class="wrap booking" id="booking">
+    <h2>احجز موعدك</h2>
+    <div class="builder">
+      <div>
+        <div class="group">
+          <h3 id="h-services">ماذا تحتاج اليوم؟</h3>
+          <div class="services" id="services" role="group" aria-labelledby="h-services" data-stagger></div>
+        </div>
+        <div class="group">
+          <h3 id="h-days">اليوم</h3>
+          <div class="days" id="days" role="group" aria-labelledby="h-days"></div>
+        </div>
+        <div class="group">
+          <h3 id="h-slots">الساعة</h3>
+          <div class="slots" id="slots" role="group" aria-labelledby="h-slots"></div>
+          <p class="empty" id="no-slots" hidden>لا يوجد وقت متاح في هذا اليوم لهذه الخدمات. جرّب يوماً آخر.</p>
+        </div>
+      </div>
+
+      <aside class="ticket" aria-labelledby="h-ticket" data-reveal>
+        <h3 id="h-ticket">موعدك</h3>
+        <dl aria-live="polite">
+          <dt>الخدمات</dt><dd id="s-services"></dd>
+          <dt>اليوم</dt><dd id="s-day"></dd>
+          <dt>الساعة</dt><dd id="s-time"></dd>
+          <dt>المدة</dt><dd id="s-length"></dd>
+        </dl>
+        <div class="total"><span>المجموع</span><span id="s-total"></span></div>
+        <label for="name">اسمك (اختياري)</label>
+        <input id="name" autocomplete="name" maxlength="40">
+        <a class="btn" id="send" target="_blank" rel="noopener">أرسل الحجز عبر واتساب</a>
+        <p class="hint" id="hint"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="story" aria-label="كيف نشتغل">
+    <div class="story-track">
+      <article class="panel"><figure><img src="assets/scissors.jpg" alt="قص الشعر بالمقص والمشط عن قرب"></figure><h3>قصّة<br>على مقاسك</h3></article>
+      <article class="panel"><figure><img src="assets/beard.jpg" alt="حلاق يهذب لحية زبون مستلقٍ على الكرسي"></figure><h3>لحية<br>مرسومة</h3></article>
+      <article class="panel"><figure><img src="assets/comb.jpg" alt="تحديد اللحية بالمشط والمقص"></figure><h3>ولمسة<br>أخيرة</h3></article>
+    </div>
+  </section>
+
+  <section class="wrap info" id="visit">
+    <div>
+      <h2>الدوام</h2>
+      <ul class="hours" id="hours" data-stagger></ul>
+    </div>
+    <div>
+      <h2>الموقع</h2>
+      <p id="address"></p>
+      <p><a id="map" target="_blank" rel="noopener">افتح الموقع على الخريطة</a></p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">الصور من Unsplash. هذا الموقع نموذج تصميم وليس لصالون حقيقي.</div></footer>
+
+<script src="../shared/gsap.min.js"></script>
+<script src="../shared/ScrollTrigger.min.js"></script>
+<script src="../shared/fx.js"></script>
+<script>
+// Everything a real shop changes lives here.
+const SHOP = {
+  name: "صالون المقص",
+  whatsapp: "962790000000",
+  timezone: "Asia/Amman",
+  currency: "د.أ",
+  address: "شارع المثال، عمّان (عنوان تجريبي)",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=Amman",
+  slotMinutes: 30,
+  leadMinutes: 30,   // earliest booking from now
+  daysAhead: 7,
+  // 0 = Sunday. [open, close] in 24h; 25 means 1 am the next day; null = closed.
+  hours: { 0: [11, 23], 1: [11, 23], 2: null, 3: [11, 23], 4: [11, 25], 5: [14, 25], 6: [11, 23] },
+  weekStartsOn: 6,
+  services: [
+    { id: "cut",   name: "قص شعر",          price: 5,  minutes: 30 },
+    { id: "beard", name: "تهذيب لحية",      price: 3,  minutes: 20 },
+    { id: "kids",  name: "قص أطفال",        price: 4,  minutes: 30 },
+    { id: "wash",  name: "غسيل وسشوار",     price: 3,  minutes: 15 },
+    { id: "full",  name: "باقة العريس",     price: 30, minutes: 90 }
+  ]
+};
+
+const $ = id => document.getElementById(id);
+const DAY_NAME = new Intl.DateTimeFormat("ar-JO", { weekday: "long", timeZone: "UTC" });
+const DAY_DATE = new Intl.DateTimeFormat("ar-JO-u-nu-latn", { day: "numeric", month: "numeric", timeZone: "UTC" });
+
+function shopNow() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+    timeZone: SHOP.timezone, year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { y: +p.year, m: +p.month, d: +p.day, minutes: +p.hour * 60 + +p.minute };
+}
+
+const clock = total => {
+  const h = Math.floor(total / 60) % 24, m = String(total % 60).padStart(2, "0");
+  return `${h % 12 || 12}:${m} ${h < 12 ? "ص" : "م"}`;
+};
+
+const now = shopNow();
+const days = Array.from({ length: SHOP.daysAhead }, (_, i) => {
+  const date = new Date(Date.UTC(now.y, now.m - 1, now.d + i));
+  return { offset: i, weekday: date.getUTCDay(), name: i === 0 ? "اليوم" : i === 1 ? "بكرا" : DAY_NAME.format(date), date: DAY_DATE.format(date) };
+});
+
+const state = { services: new Set(), day: null, time: null };
+const chosen = () => SHOP.services.filter(s => state.services.has(s.id));
+const minutesNeeded = () => chosen().reduce((sum, s) => sum + s.minutes, 0) || SHOP.slotMinutes;
+
+function slotsFor(day) {
+  const hours = SHOP.hours[day.weekday];
+  if (!hours) return [];
+  const [open, close] = hours.map(h => h * 60);
+  const earliest = day.offset === 0 ? now.minutes + SHOP.leadMinutes : 0;
+  const slots = [];
+  for (let t = open; t + minutesNeeded() <= close; t += SHOP.slotMinutes) if (t >= earliest) slots.push(t);
+  return slots;
+}
+
+function choice(cls, pressed, html, onClick) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = `choice ${cls}`;
+  b.setAttribute("aria-pressed", pressed);
+  b.innerHTML = html;
+  b.addEventListener("click", onClick);
+  return b;
+}
+
+// Re-render a group and keep keyboard focus on the button that was pressed.
+function fill(box, buttons) {
+  const index = [...box.children].indexOf(document.activeElement);
+  box.replaceChildren(...buttons);
+  if (index > -1) box.children[index]?.focus({ preventScroll: true });
+}
+
+function render() {
+  if (state.day === null) state.day = days.find(d => slotsFor(d).length)?.offset ?? 0;
+  const day = days[state.day];
+  const slots = slotsFor(day);
+  if (!slots.includes(state.time)) state.time = null;
+
+  fill($("services"), SHOP.services.map(s => choice("service", state.services.has(s.id),
+    `<b>${s.name}</b><small>${s.minutes} دقيقة</small><strong>${s.price} ${SHOP.currency}</strong>`,
+    () => { state.services.has(s.id) ? state.services.delete(s.id) : state.services.add(s.id); render(); })));
+
+  fill($("days"), days.map(d => {
+    const closed = !SHOP.hours[d.weekday];
+    const b = choice("day", d.offset === state.day, `${d.name}<small>${closed ? "مغلق" : d.date}</small>`,
+      () => { state.day = d.offset; render(); });
+    b.disabled = closed;
+    return b;
+  }));
+
+  const slotKey = `${state.day}:${slots.length}`;
+  fill($("slots"), slots.map(t => choice("slot", t === state.time, clock(t), () => { state.time = t; render(); })));
+  $("no-slots").hidden = slots.length > 0;
+  if (FX.on && slotKey !== render.slotKey) gsap.from($("slots").children, { scale: .4, opacity: 0, duration: .5, ease: "back.out(2)", stagger: { each: .02, from: "start" }, clearProps: "transform,opacity" });
+  render.slotKey = slotKey;
+  summary(day);
+}
+
+function summary(day) {
+  const list = chosen();
+  const total = list.reduce((sum, s) => sum + s.price, 0);
+  const names = list.map(s => s.name).join("، ");
+  const when = `${day.name} ${day.date}`;
+  $("s-services").textContent = names || "لم تختر بعد";
+  $("s-day").textContent = when;
+  $("s-time").textContent = state.time === null ? "لم تختر بعد" : clock(state.time);
+  $("s-length").textContent = list.length ? `${minutesNeeded()} دقيقة` : "-";
+  FX.count($("s-total"), total, n => `${n} ${SHOP.currency}`);
+
+  const ready = list.length > 0 && state.time !== null;
+  const send = $("send");
+  send.setAttribute("aria-disabled", !ready);
+  $("hint").textContent = ready ? "هذا طلب حجز، ونؤكده لك برسالة."
+    : !list.length ? "اختر خدمة واحدة على الأقل." : "اختر الساعة لإكمال الحجز.";
+  if (!ready) { send.removeAttribute("href"); return; }
+
+  const name = $("name").value.trim();
+  const message = [
+    `مرحباً، أريد حجز موعد في ${SHOP.name}.`,
+    name && `الاسم: ${name}`,
+    `الخدمات: ${names}`,
+    `الموعد: ${when} الساعة ${clock(state.time)}`,
+    `المجموع: ${total} ${SHOP.currency}`
+  ].filter(Boolean).join("\n");
+  send.href = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
+function hoursList() {
+  const fmt = h => h ? `${clock(h[0] * 60)} إلى ${clock(h[1] * 60)}` : "مغلق";
+  const nameOf = wd => DAY_NAME.format(new Date(Date.UTC(2023, 0, 1 + wd))); // 1 Jan 2023 was a Sunday
+  const groups = [];
+  for (let i = 0; i < 7; i++) {
+    const wd = (SHOP.weekStartsOn + i) % 7, text = fmt(SHOP.hours[wd]);
+    const last = groups[groups.length - 1];
+    if (last && last.text === text) last.to = wd; else groups.push({ from: wd, to: wd, text });
+  }
+  $("hours").replaceChildren(...groups.map(g => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span>${g.from === g.to ? nameOf(g.from) : `${nameOf(g.from)} إلى ${nameOf(g.to)}`}</span><span>${g.text}</span>`;
+    return li;
+  }));
+}
+
+$("name").addEventListener("input", () => summary(days[state.day]));
+$("address").textContent = SHOP.address;
+$("map").href = SHOP.mapUrl;
+hoursList();
+render();
+
+/* Motion */
+const names = SHOP.services.map(s => `<span>${s.name}</span>`).join("");
+$("marquee").innerHTML = names + names;
+
+FX.init({
+  brand: SHOP.name,
+  pins() {
+    const track = document.querySelector(".story-track"), panels = [...track.children];
+    const header = document.querySelector("header");
+    const last = panels.length - 1;
+    const words = panels.map(panel => gsap.from(FX.split(panel.querySelector("h3")), { yPercent: 115, duration: .8, stagger: .12, ease: "expo.out", paused: true }));
+    let shown = -1;
+    const show = i => {
+      if (i === shown) return;
+      shown = i;
+      words.forEach((tween, n) => n === i ? tween.play() : tween.reverse());
+    };
+    ScrollTrigger.create({ trigger: ".story", start: "top 60%", onEnter: () => show(0) });
+    // Right-to-left: the track moves right, so the next panel comes in from the left.
+    const slide = gsap.timeline({
+      scrollTrigger: { trigger: ".story", pin: true, scrub: .6, start: () => `top ${header.offsetHeight}px`, end: () => `+=${panels.length * innerHeight * .8}`, invalidateOnRefresh: true, onUpdate: self => show(Math.round(self.progress * last)) }
+    });
+    slide.to(track, { x: () => last * track.clientWidth, ease: "none", duration: last }, 0);
+    // Each photo drifts against the slide while its panel is on screen.
+    panels.forEach((panel, i) => {
+      const from = Math.max(0, i - 1), to = Math.min(last, i + 1);
+      slide.fromTo(panel.querySelector("img"), { xPercent: (from - i) * 8 }, { xPercent: (to - i) * 8, ease: "none", duration: to - from }, from);
+    });
+  }
+});
+
+if (FX.on) {
+  // The shop lamps flicker on as the page opens.
+  gsap.fromTo("[data-hero-media] img", { filter: "brightness(.08)" }, { keyframes: { filter: ["brightness(.08)", "brightness(1.05)", "brightness(.25)", "brightness(.9)", "brightness(.4)", "brightness(1)"] }, duration: 1.3, delay: 1, ease: "none" });
+  // The service strip runs on its own and speeds up with the scroll.
+  const run = gsap.fromTo("#marquee", { xPercent: -50 }, { xPercent: 0, duration: 22, ease: "none", repeat: -1 });
+  ScrollTrigger.create({ onUpdate: self => { run.timeScale(1 + Math.min(Math.abs(self.getVelocity()) / 250, 6)); gsap.to(run, { timeScale: 1, duration: 1.2, overwrite: true }); } });
+}
+</script>
+</body>
+</html>
