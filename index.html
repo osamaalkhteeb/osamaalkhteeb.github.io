@@ -7,6 +7,13 @@
 <meta name="theme-color" content="#0f172a">
 <title>Osama Alkhatib | Spring Boot Backend Developer</title>
 <meta name="description" content="Spring Boot backend developer building secure, tested REST APIs with PostgreSQL and Docker. Also reviews and hardens apps built with AI coding tools.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%237c3aed%22/%3E%3Ctext%20x%3D%2216%22%20y%3D%2222.5%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffffff%22%3EO%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Osama Alkhatib | Spring Boot Backend Developer">
+<meta property="og:description" content="Spring Boot backend developer building secure, tested REST APIs with PostgreSQL and Docker. Also reviews and hardens apps built with AI coding tools.">
+<meta property="og:url" content="https://osamaalkhteeb.github.io/">
+<meta property="og:image" content="https://osamaalkhteeb.github.io/assets/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     --bg: #0f172a;
@@ -110,6 +117,9 @@
   .diagram img { display: block; width: 100%; height: auto; }
   @media (max-width: 700px) { .diagram img { width: 720px; max-width: none; } }
   .diagram figcaption { margin-top: 12px; font-size: 13px; }
+  .diagram-hint { display: none; margin: 12px 0 0; font-size: 13px; }
+  .diagram-hint a { color: var(--accent-soft); }
+  @media (max-width: 700px) { .diagram-hint { display: block; } }
 
   .note { margin: 24px 0 0; padding-left: 16px; border-left: 2px solid var(--accent); font-size: 15px; }
 
@@ -309,6 +319,7 @@ POST /api/tasks
           <img src="assets/stack-dark.png" width="960" height="480" loading="lazy"
                alt="Architecture of the Task API. A client sends a request with a JWT to a Spring Boot API. Spring Boot reads and writes PostgreSQL 17 through JPA and runs Flyway migrations on start. Spring Boot, Flyway and PostgreSQL run together in Docker Compose. GitHub Actions runs 16 tests against a real PostgreSQL on every push.">
         </picture>
+        <p class="diagram-hint">Swipe sideways to see all of it, or <a href="assets/stack-dark.png" target="_blank" rel="noopener">open it full size</a>.</p>
         <figcaption>Request path inside the project. The dashed arrow is automated testing, not part of a live request.</figcaption>
       </figure>
     </section>
