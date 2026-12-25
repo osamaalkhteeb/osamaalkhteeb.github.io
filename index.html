@@ -238,7 +238,7 @@
         <ul class="facts">
           <li><strong>Each user sees only their own data.</strong> Asking for someone else's task returns "not found", so the API never confirms it exists.</li>
           <li><strong>Login does not leak accounts.</strong> A wrong password and an unknown email give the same answer.</li>
-          <li><strong>16 integration tests</strong> run against a real PostgreSQL container, not a fake database.</li>
+          <li><strong>20 integration tests</strong> run against a real PostgreSQL container, not a fake database.</li>
           <li><strong>One command to run:</strong> <code>docker compose up</code>. No secrets in the code or the image.</li>
           <li><strong>Clear errors.</strong> Every failure is a standard problem document with field-level messages.</li>
         </ul>
@@ -317,7 +317,7 @@ POST /api/tasks
       <figure class="diagram">
         <picture>
           <img src="assets/stack-dark.png" width="960" height="480" loading="lazy"
-               alt="Architecture of the Task API. A client sends a request with a JWT to a Spring Boot API. Spring Boot reads and writes PostgreSQL 17 through JPA and runs Flyway migrations on start. Spring Boot, Flyway and PostgreSQL run together in Docker Compose. GitHub Actions runs 16 tests against a real PostgreSQL on every push.">
+               alt="Architecture of the Task API. A client sends a request with a JWT to a Spring Boot API. Spring Boot reads and writes PostgreSQL 17 through JPA and runs Flyway migrations on start. Spring Boot, Flyway and PostgreSQL run together in Docker Compose. GitHub Actions runs 20 tests against a real PostgreSQL on every push.">
         </picture>
         <p class="diagram-hint">Swipe sideways to see all of it, or <a href="assets/stack-dark.png" target="_blank" rel="noopener">open it full size</a>.</p>
         <figcaption>Request path inside the project. The dashed arrow is automated testing, not part of a live request.</figcaption>
