@@ -145,13 +145,20 @@ window.FX = (() => {
 
   function init({ brand, pins }) {
     const root = document.documentElement;
+    // If the safety timer already uncovered the page, someone may be reading it: no curtain then.
+    const late = !root.classList.contains("fx-boot");
     root.classList.remove("fx-boot");
     if (!on) return;
     gsap.registerPlugin(ScrollTrigger);
     root.classList.add("fx");
-    intro(brand);
+    if (!late) intro(brand);
     pins?.();          // pinned sections are created first so later positions account for them
     reveals();
+    // Keyboard focus must never land on something a reveal is still hiding.
+    addEventListener("focusin", e => {
+      const box = e.target.closest("[data-reveal],[data-stagger]");
+      if (box) gsap.getTweensOf([box, ...box.children]).forEach(t => t.progress(1));
+    });
     progress();
     pointer();
     let height = document.body.offsetHeight, timer;

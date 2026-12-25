@@ -74,6 +74,10 @@
   .page { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; }
   .page::-webkit-scrollbar { display: none; }
   .page img { display: block; width: 100%; height: auto; }
+  /* Shown only if the next site takes a moment to arrive. */
+  .screen.loading::after { content: "عم بتحمّل…"; position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: #fff; color: #17132b; opacity: 0; animation: late 1ms 300ms forwards; }
+  @keyframes late { to { opacity: 1; } }
+  .phone:has(.page:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
   .page.enter { animation: wipe 560ms cubic-bezier(.77, 0, .175, 1) both; }
   .page.enter img { animation: settle 800ms var(--ease) both; }
   @keyframes wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
@@ -242,7 +246,7 @@
 
   <section class="end wrap" id="contact">
     <h2>خلّينا نشوف شكل صفحة محلك</h2>
-    <p>ابعتلي اسم المحل وشو بتبيع، وأنا برجعلك.</p>
+    <p>ابعتلي اسم المحل وشو شغلك، وأنا برد عليك.</p>
     <a class="btn" data-wa href="#contact">احكيني على واتساب</a>
   </section>
 </main>
@@ -264,12 +268,13 @@
 
   const stage = document.getElementById("stage"), screen = document.getElementById("screen");
   const chips = [...document.querySelectorAll("[data-trade]")];
-  let current = "gifts";
+  let current = "gifts", picked = false;
 
   function links() {
     document.getElementById("todo").style.display = PHONE ? "none" : "block";
     if (!PHONE) return;
-    const text = `مرحبا أسامة، ${TRADES[current].msg} وبدي أشوف كيف بتطلع صفحتي.`;
+    // Until a trade is picked, the message must not guess what the visitor sells.
+    const text = picked ? `مرحبا أسامة، ${TRADES[current].msg} وبدي أشوف كيف بتطلع صفحتي.` : "مرحبا أسامة، بدي أشوف كيف بتطلع صفحة لمحلي.";
     document.querySelectorAll("[data-wa]").forEach(a => a.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`);
   }
 
@@ -285,8 +290,10 @@
     img.src = `assets/shots/${trade.shot}.jpg`;
     img.alt = trade.alt;
     page.classList.add("enter");
+    screen.classList.add("loading");
     img.decode().catch(() => {}).then(() => {
       if (key !== current) return;
+      screen.classList.remove("loading");
       screen.append(page);
       setTimeout(() => [...screen.children].forEach(el => { if (el !== screen.lastElementChild) el.remove(); }), 600);
     });
@@ -298,7 +305,9 @@
   }
 
   chips.forEach(c => c.addEventListener("click", () => {
+    picked = true;
     show(c.dataset.trade);
+    links();
     // On a phone the preview sits under the buttons, so bring it into view.
     if (matchMedia("(max-width: 820px)").matches) document.querySelector(".pick").scrollIntoView({ block: "start" });
   }));

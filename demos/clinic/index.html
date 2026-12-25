@@ -287,7 +287,7 @@ function showService(id) {
     const d = CLINIC.doctors[key];
     const week = WEEK.filter(wd => wd !== 5)
       .map(wd => `<span class="${d.days.includes(wd) ? "on" : ""}">${dayName(wd)}</span>`).join("");
-    return `<div class="doctor"><b>${d.name}</b><div class="week" aria-label="أيام الدوام: ${d.days.map(dayName).join("، ")}">${week}</div></div>`;
+    return `<div class="doctor"><b>${d.name}</b><div class="week" role="img" aria-label="أيام الدوام: ${d.days.map(dayName).join("، ")}">${week}</div></div>`;
   }).join("");
   $("panel").innerHTML = `<div class="fresh"><h3>${s.name}</h3><p>${s.text}</p>
     <div class="facts"><div><span>تبدأ من</span><b>${s.from} ${CLINIC.currency}</b></div><div><span>مدة الجلسة</span><b>${s.minutes} دقيقة</b></div></div>
@@ -342,7 +342,7 @@ const rules = {
     if (v > isoToday(CLINIC.bookAheadDays)) return `الحجز متاح خلال ${CLINIC.bookAheadDays} يوماً فقط.`;
     const d = CLINIC.doctors[$("f-doctor").value];
     const wd = new Date(`${v}T00:00:00Z`).getUTCDay();
-    return d && !d.days.includes(wd) ? `${d.name} لا يداوم يوم ${dayName(wd)}. الأيام المتاحة: ${d.days.map(dayName).join("، ")}.` : "";
+    return d && !d.days.includes(wd) ? `${d.name}: لا يوجد دوام يوم ${dayName(wd)}. الأيام المتاحة: ${d.days.map(dayName).join("، ")}.` : "";
   }
 };
 
@@ -413,7 +413,11 @@ FX.init({
     const photos = [...document.querySelectorAll(".stage figure")];
     gsap.set(photos.slice(1), { clipPath: "circle(0% at 50% 50%)" });
     gsap.set(steps.slice(1), { opacity: .28 });
-    const tl = gsap.timeline({ scrollTrigger: { trigger: ".journey", pin: true, scrub: .6, start: () => `top ${header.offsetHeight}px`, end: "+=2000" } });
+    // Short phones cannot fit the pinned block, so there the steps light up while it scrolls past.
+    const trigger = innerHeight >= 700
+      ? { trigger: ".journey", pin: true, scrub: .6, start: () => `top ${header.offsetHeight}px`, end: "+=2000" }
+      : { trigger: ".journey", scrub: .6, start: "top 60%", end: "bottom 80%" };
+    const tl = gsap.timeline({ scrollTrigger: trigger });
     tl.to(".steps", { "--line-fill": 1, ease: "none", duration: steps.length - 1 }, 0);
     photos.slice(1).forEach((photo, i) => {
       tl.to(photo, { clipPath: "circle(75% at 50% 50%)", ease: "power2.inOut", duration: .8 }, i + .1)

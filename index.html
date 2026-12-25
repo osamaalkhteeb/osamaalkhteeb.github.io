@@ -263,10 +263,10 @@ POST /api/tasks
         <h3><a href="https://github.com/osamaalkhteeb/spring-security-audit-demo">Security Audit Demo</a></h3>
         <p>What an audit looks like when it is finished. A small Spring Boot API with five common flaws: each one attacked with a real request, fixed in its own commit, and locked in with a test. The <a href="https://github.com/osamaalkhteeb/spring-security-audit-demo/blob/main/AUDIT-REPORT.md">audit report</a> is in the repository.</p>
         <ul class="chips" aria-label="Technology">
-          <li>Java 21</li><li>Spring Boot 4</li><li>Spring Security</li><li>JWT</li><li>JUnit 5</li><li>GitHub Actions</li>
+          <li>Java 21</li><li>Spring Boot 4</li><li>Spring Security</li><li>JWT</li><li>JUnit 6</li><li>GitHub Actions</li>
         </ul>
         <ul class="facts">
-          <li><strong>Access control:</strong> any user could read any order by id, and anyone could register themselves as admin.</li>
+          <li><strong>Access control:</strong> any user could read any order by id, and anyone could register as admin, or overwrite the administrator&#39;s account.</li>
           <li><strong>Injection:</strong> one search request could dump every account and password hash.</li>
           <li><strong>Secrets and passwords:</strong> a signing key hard-coded in the source let anyone forge an admin token; passwords were unsalted MD5.</li>
           <li><strong>Each fix is one commit</strong> you can read, with a test that fails if the flaw comes back.</li>
